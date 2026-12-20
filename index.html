@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>25:00 — Focus | Pomodoro Timer</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-mode="focus">
+  <main class="app">
+    <section class="timer-card" aria-label="Pomodoro Timer">
+      <header class="card-header">
+        <h1 class="brand">Pomodoro</h1>
+        <button
+          id="sound-toggle"
+          class="icon-btn"
+          type="button"
+          aria-pressed="true"
+          aria-label="Mute completion chime"
+          title="Sound on"
+        >
+          <svg class="icon-sound-on" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+          <svg class="icon-sound-off" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+        </button>
+      </header>
+
+      <nav class="mode-switcher" aria-label="Timer modes">
+        <button class="mode-btn is-active" type="button" data-mode="focus" aria-pressed="true">Focus</button>
+        <button class="mode-btn" type="button" data-mode="short" aria-pressed="false">Short Break</button>
+        <button class="mode-btn" type="button" data-mode="long" aria-pressed="false">Long Break</button>
+      </nav>
+
+      <div class="dial-wrapper">
+        <svg class="progress-ring" viewBox="0 0 280 280" width="280" height="280" aria-hidden="true">
+          <circle class="progress-track" cx="140" cy="140" r="126"></circle>
+          <circle class="progress-indicator" id="progress-circle" cx="140" cy="140" r="126"></circle>
+        </svg>
+
+        <div class="dial-content">
+          <div id="time-display" class="time-display" role="timer" aria-live="off">25:00</div>
+          <p id="status-text" class="status-text" aria-live="polite">Ready to focus</p>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button id="start-btn" class="btn btn-primary" type="button">Start</button>
+        <button id="pause-btn" class="btn btn-secondary" type="button" disabled>Pause</button>
+        <button id="reset-btn" class="btn btn-ghost" type="button">Reset</button>
+      </div>
+
+      <footer class="card-footer">
+        <div class="session-tracker" aria-label="Pomodoro sessions completed today">
+          <div class="session-dots" id="session-dots" aria-hidden="true">
+            <span class="dot"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+          </div>
+          <span id="session-count" class="session-count">0 Pomodoro sessions today</span>
+        </div>
+        <p class="shortcuts">Space to start/pause &middot; R to reset</p>
+      </footer>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
